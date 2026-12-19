@@ -2,7 +2,7 @@
 
 [![Live demo](https://img.shields.io/badge/live-demo-E8761F)](https://episode-lab.github.io/Episode-terminal-demo/)
 ![Platform: Telegram Mini App](https://img.shields.io/badge/Platform-Telegram_Mini_App-26A5E4)
-![Market: USDT perpetuals](https://img.shields.io/badge/Market-USDT_perpetuals-lightgrey)
+![Markets: futures | spot](https://img.shields.io/badge/Markets-futures_%7C_spot-lightgrey)
 ![Languages: EN | RU](https://img.shields.io/badge/languages-EN_%7C_RU-blue)
 
 **Episode Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
@@ -23,6 +23,14 @@
 
 Russian version of the interface: [interface](docs/img/terminal-interface-ru.png) · [result](docs/img/terminal-results-ru.png). All numbers are random.
 
+## What kind of product it is
+
+Episode Terminal is a **self-sufficient SaaS product**. It lives fully inside Telegram as a Telegram App (Mini App). It sells itself:
+
+- It accepts payments automatically, in **cryptocurrency** and in **Telegram Stars**.
+- It keeps its own user accounts: balance, top-ups and scan history.
+- It needs no manual work from the owner to sell access and to serve users.
+
 ## Goal
 
 Reading charts, order books and indicators by hand takes hours. Episode Terminal puts this routine into one scan. The goal is to save a trader's time and to give a clear, structured trade plan with the risk shown, so the trader can make the decision.
@@ -32,7 +40,7 @@ Reading charts, order books and indicators by hand takes hours. Episode Terminal
 1. Open the terminal in Telegram.
 2. Type a ticker, for example BTC.
 3. Choose Quick analysis or Deep analytics.
-4. Choose Scalp, Intraday or Swing.
+4. Choose Scalp, Intraday, Swing or long-term.
 5. Press **SCAN** and read the setup on the chart: entry zone, targets, stop, alternative scenario.
 6. Switch between **Lines** and **Box** view if you need it.
 
@@ -40,9 +48,9 @@ Reading charts, order books and indicators by hand takes hours. Episode Terminal
 
 | Step | What you do | What you get |
 |---|---|---|
-| 1. Asset | Type a ticker, for example BTC, XRP, SUN. The terminal adds USDT itself. | Perpetual futures market for the asset. |
-| 2. Mode | Quick analysis (0.5 credit) or Deep analytics (1.0 credit). | Chart and setup, or chart, setup and a written explanation. |
-| 3. Horizon | Scalp (1–5 min), Intraday (15 min–1 h) or Swing (4 h–1 day). | Setup that fits your style. |
+| 1. Asset | Type a ticker, for example BTC, XRP, SUN. The terminal adds USDT itself. | A futures or spot market for the asset. All futures and spot modes are available. |
+| 2. Mode | Quick analysis (0.5 credit, about 50 cents) or Deep analytics (1.0 credit, about 1 dollar). | Quick: a short summary for the cryptocurrency. Deep: the full summary with chart, setup and a written explanation. |
+| 3. Horizon | Scalp (1–5 min), Intraday (15 min–1 h), Swing (4 h–1 day) or long-term. | Setup that fits your style. |
 | 4. Scan | Press **SCAN**. | Entry zone, three targets, stop, probability, alternative scenario. |
 
 ## Main parts
@@ -52,9 +60,10 @@ Reading charts, order books and indicators by hand takes hours. Episode Terminal
 | Quant core | Multi-timeframe analysis, volume and flow, oscillator divergences, liquidity zones, volatility (ATR), Hurst exponent, fear and greed index. |
 | Macro filter | The result takes the Bitcoin and Ethereum context into account. |
 | Two views | **Lines** for limit orders. **Box** shows the risk and reward ratio at a glance. |
-| Ticker check | The terminal checks the ticker against USDT perpetual markets of large exchanges. A wrong ticker costs no credits. |
+| Ticker check | The terminal checks the ticker against USDT markets of large exchanges. A wrong ticker costs no credits. |
 | Credits | You pay only for scans that finished. Balance and top-up are in the profile. |
-| Payment | Telegram Stars or cryptocurrency. |
+| Payment | Automatic. Telegram Stars or cryptocurrency. |
+| User accounts | The terminal keeps balance and history for every user. |
 | Support | AI assistant inside the app. |
 | Languages | English and Russian. |
 
@@ -62,9 +71,31 @@ Reading charts, order books and indicators by hand takes hours. Episode Terminal
 
 The [demo page](https://episode-lab.github.io/Episode-terminal-demo/) shows how the terminal looks. It was made for a YouTube stream. It has limited features and **random data** built around the current BTC price. EN and RU switch is in the top right corner.
 
-## More details
+## Built with
 
-This page is a short overview. Full details are **not published here**: the Telegram bot, the server, the source code, access and prices. For details, write to **epiai.lab@gmail.com** or use the [YouTube channel](https://www.youtube.com/@epi-lab).
+| Layer | Technology |
+|---|---|
+| Client | Telegram Mini App (HTML, CSS, JavaScript), TradingView charts |
+| Backend | Python, FastAPI |
+| Data | PostgreSQL |
+| Deployment | Docker, nginx |
+| Payments | Telegram Stars and crypto payments (automatic) |
+| AI | Language model through OpenRouter for the written explanation and the assistant |
+| Market data | Public exchange APIs |
+
+## Status: open for discussion
+
+The code is **ready and in active work**. It is **not published yet**. We invite specialists to discuss it with us. Together we can improve the product and launch it.
+
+We look for:
+
+- developers (Python, Telegram Mini Apps);
+- quant and trading specialists;
+- partners who want to buy, license or co-develop the product.
+
+## Contact
+
+This page is a short overview. Full details are **not published here**: the Telegram bot, the server, the source code, access and prices. To discuss, write to **epiai.lab@gmail.com**.
 
 ## License
 
