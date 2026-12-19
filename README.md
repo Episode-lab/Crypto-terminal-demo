@@ -7,6 +7,8 @@
 
 **Episode Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
 
+**Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code. Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
+
 **[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Episode-terminal-demo/)**
 
 [Русская версия](README.ru.md) · Part of [Episode Lab](https://episode-lab.github.io)
