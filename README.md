@@ -7,7 +7,7 @@
 
 **Episode Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
 
-**Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code. Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
+**Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code (JavaScript, HTML, CSS). Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
 
 **[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Episode-terminal-demo/)**
 
@@ -19,11 +19,11 @@
 
 ## Screenshots
 
-| Interface | Result with the algorithmic summary |
-|---|---|
-| ![Terminal interface](docs/img/terminal-interface.png) | ![Result and algorithmic summary](docs/img/terminal-results.png) |
+Screenshots of the working terminal (test mode, phone size): input form, chart, analysis and algorithmic summary.
 
-Russian version of the interface: [interface](docs/img/terminal-interface-ru.png) · [result](docs/img/terminal-results-ru.png). All numbers are random.
+<p><img src="docs/img/real-1-form.png" width="24%" alt="Terminal form"> <img src="docs/img/real-2-chart.png" width="24%" alt="Chart"> <img src="docs/img/real-3-analysis.png" width="24%" alt="Analysis"> <img src="docs/img/real-4-summary.png" width="24%" alt="Algorithmic summary"> </p>
+
+The live demo page uses random data. These screenshots show the real terminal interface.
 
 ## What kind of product it is
 

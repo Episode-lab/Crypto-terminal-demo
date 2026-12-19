@@ -7,7 +7,7 @@
 
 **Episode Terminal — SaaS-инструмент для крипто-трейдеров.** Вы вводите тикер, выбираете горизонт и нажимаете **SCAN**. Терминал считает готовый торговый сетап: зона входа, цели, стоп и второй сценарий, и показывает его на графике. Работает внутри Telegram. Ничего устанавливать не нужно.
 
-**Платформа:** Telegram Mini App + серверная часть (Python, FastAPI, PostgreSQL, Docker) + клиентский код. Подробности — в разделе «Из чего сделан». Полная версия — только по согласованию. Связь: **epiai.lab@gmail.com**.
+**Платформа:** Telegram Mini App + серверная часть (Python, FastAPI, PostgreSQL, Docker) + клиентский код (JavaScript, HTML, CSS). Подробности — в разделе «Из чего сделан». Полная версия — только по согласованию. Связь: **epiai.lab@gmail.com**.
 
 **[▶ Открыть терминал: перейти к графику](https://episode-lab.github.io/Episode-terminal-demo/)**
 
@@ -19,11 +19,11 @@
 
 ## Скриншоты
 
-| Интерфейс | Результат с алгоритмическим резюме |
-|---|---|
-| ![Интерфейс терминала](docs/img/terminal-interface-ru.png) | ![Результат и алгоритмическое резюме](docs/img/terminal-results-ru.png) |
+Скриншоты работающего терминала (тестовый режим, размер телефона): форма ввода, график, анализ и алгоритмическое резюме. Интерфейс на английском.
 
-Английская версия: [интерфейс](docs/img/terminal-interface.png) · [результат](docs/img/terminal-results.png). Все числа случайные.
+<p><img src="docs/img/real-1-form.png" width="24%" alt="Terminal form"> <img src="docs/img/real-2-chart.png" width="24%" alt="Chart"> <img src="docs/img/real-3-analysis.png" width="24%" alt="Analysis"> <img src="docs/img/real-4-summary.png" width="24%" alt="Algorithmic summary"> </p>
+
+Демо-страница использует случайные данные. Эти скриншоты показывают настоящий интерфейс терминала.
 
 ## Что это за продукт
 
