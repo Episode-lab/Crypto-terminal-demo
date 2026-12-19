@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPISODE TERMINAL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.16/index.css">
+<style>
+:root {
+  --bg: #0A0A0C;
+  --surface: #111114;
+  --surface2: #16161A;
+  --surface3: #1A1A20;
+  --border: rgba(255,255,255,0.07);
+  --cyan: #00f2ea;
+  --purple: #b066fe;
+  --gradient: linear-gradient(135deg, #b066fe 0%, #00f2ea 100%);
+  --text: #ffffff;
+  --text-muted: #6B7280;
+  --text-secondary: #9CA3AF;
+  --font-ui: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font-ui);color:var(--text)}
+
+#tradingview_widget{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1}
+#tradingview_widget iframe{width:100%!important;height:100%!important}
+
+
+#phase-indicator{position:fixed;top:12px;right:24px;z-index:200;font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.07);letter-spacing:1.5px;pointer-events:none}
+
+/* Overlay area: vertical centering */
+#overlay-area{position:fixed;left:40px;top:50%;transform:translateY(-50%);z-index:10;max-width:calc(100vw - 80px);max-height:calc(100vh - 80px);pointer-events:none}
+
+#swap-stage{position:relative;width:min(460px,calc(100vw - 40px));height:calc(100vh - 80px);max-height:860px;overflow:visible}
+
+/* Phone */
+#phone-block{position:absolute;left:0;top:0;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transform:translateX(-130%);opacity:0;transition:transform 0.9s cubic-bezier(0.16,1,0.3,1),opacity 0.7s ease;box-shadow:0 12px 60px rgba(0,0,0,0.6),0 4px 12px rgba(0,0,0,0.4)}
+#phone-block.visible{transform:translateX(0);opacity:1}
+#phone-block.dimmed{opacity:1;transition:opacity 0.5s ease}
+#phone-block.closing{transform:translateX(-115%);opacity:0}
+
+.phone-inner{height:100%;overflow-y:auto;overflow-x:hidden}
+.phone-inner::-webkit-scrollbar{width:3px}
+.phone-inner::-webkit-scrollbar-track{background:transparent}
+.phone-inner::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+.phone-top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.phone-top-left{display:flex;align-items:center;gap:10px}
+.phone-diamond{width:20px;height:20px;flex-shrink:0}
+.phone-title{font-size:14px;font-weight:700;letter-spacing:2.5px}
+.phone-title em{font-weight:400;opacity:0.4;font-style:normal}
+.phone-online{font-size:9px;font-family:var(--font-mono);color:var(--cyan);letter-spacing:2px;display:block;margin-top:2px}
+.phone-top-right{display:flex;align-items:center;gap:8px}
+.phone-icon{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.phone-icon.ru{font-size:11px;font-family:var(--font-mono);color:var(--purple);border-color:rgba(176,102,254,0.3);background:rgba(176,102,254,0.08)}
+.phone-version{font-size:9px;font-family:var(--font-mono);color:var(--text-muted);text-align:right;opacity:0.4;margin-top:4px}
+
+.phone-section{padding:16px 20px;border-bottom:1px solid var(--border)}
+.section-label{font-size:10px;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;font-weight:500}
+
+.asset-row{display:flex;align-items:center;background:var(--surface3);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.asset-row .dollar{font-size:18px;color:var(--text-muted);margin-right:8px;font-weight:600}
+#lang-switch{position:fixed;top:14px;right:18px;z-index:200;font-family:var(--font-mono);font-size:12px;letter-spacing:1px}#lang-switch a{color:var(--text-muted);text-decoration:none;padding:4px 8px;border:1px solid var(--border);background:rgba(6,6,8,.7)}#lang-switch a.on{color:#fff;border-color:var(--cyan)}
+#ticker-bar{position:fixed;bottom:0;left:0;width:100%;height:48px;background:rgba(6,6,8,0.92);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--border)}
+#ticker-track{display:flex;white-space:nowrap;animation:tickerScroll 28s linear infinite;font-family:var(--font-mono);font-size:20px;color:#fff;letter-spacing:0.5px;opacity:1}
+#ticker-track span{padding-right:120px}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.asset-row .ticker-name{font-size:18px;font-weight:600;letter-spacing:0.5px;flex:1;font-family:var(--font-mono)}
+.asset-row .perp-tag{font-size:12px;font-family:var(--font-mono);color:var(--text-secondary);background:rgba(255,255,255,0.04);padding:4px 12px;border-radius:6px;border:1px solid var(--border)}
+
+.mode-cards{display:flex;gap:10px}
+.mode-card{flex:1;background:var(--surface3);border:1px solid var(--border);border-radius:var(--radius);padding:14px 10px;text-align:center;cursor:default;transition:all 0.3s}
+.mode-card.active{border-color:var(--cyan);background:rgba(0,242,234,0.04)}
+.mode-card .mc-title{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.mode-card .mc-credit{font-size:11px;font-family:var(--font-mono);color:var(--cyan);margin-bottom:4px}
+.mode-card .mc-sub{font-size:10px;color:var(--text-muted);line-height:1.4}
+.mode-card.active .mc-title{color:var(--cyan)}
+
+.mode-toggle{display:flex;gap:10px;margin-top:14px}
+.mode-toggle-btn{flex:1;padding:14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface3);font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text-muted);text-align:center;transition:all 0.3s;letter-spacing:1px}
+.mode-toggle-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,242,234,0.04)}
+
+.tf-options{display:flex;gap:10px}
+.tf-btn{flex:1;padding:14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface3);font-size:14px;font-weight:500;color:var(--text-muted);text-align:center;transition:all 0.3s;cursor:default}
+.tf-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,242,234,0.04)}
+
+.scan-section{padding:20px}
+.scan-btn{width:100%;padding:18px;border:none;border-radius:var(--radius);background:var(--gradient);font-family:var(--font-ui);font-size:16px;font-weight:700;color:#fff;letter-spacing:3px;cursor:pointer;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.3s}
+.scan-btn:hover{box-shadow:0 0 30px rgba(176,102,254,0.3)}
+.scan-btn:active{transform:scale(0.97)}
+.scan-btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:ripAnim 0.7s ease-out forwards;pointer-events:none}
+@keyframes ripAnim{to{transform:scale(4);opacity:0}}
+
+.disclaimer{margin:0 20px 12px;padding:14px 16px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.12);border-radius:var(--radius);display:flex;gap:12px;align-items:flex-start}
+.disclaimer .warn-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.disclaimer .warn-text{font-size:11px;color:var(--text-secondary);line-height:1.6}
+.bottom-link{text-align:center;padding:12px 20px 20px;font-size:12px;color:var(--text-muted);cursor:default;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0.6}
+
+.loader-overlay{position:absolute;inset:0;background:rgba(17,17,20,0.93);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;border-radius:var(--radius-lg);z-index:5}
+.loader-overlay.active{display:flex}
+.loader-spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--cyan);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:1px}
+
+/* ==================== RESULTS ==================== */
+#results-block{position:absolute;left:0;top:40%;width:min(680px,calc(100vw - 40px));max-width:min(680px,calc(100vw - 40px));background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transform:translate(130%,-50%);opacity:0;transition:transform 0.9s cubic-bezier(0.16,1,0.3,1),opacity 0.7s ease;box-shadow:0 12px 60px rgba(0,0,0,0.6),0 4px 12px rgba(0,0,0,0.4);max-height:min(940px,calc(100vh - 40px));height:auto;display:flex;flex-direction:column}
+
+#swap-stage.swapped #phone-block{transform:translateX(-115%);opacity:0}
+#swap-stage.swapped #results-block{transform:translate(0,-50%);opacity:1}
+
+@media (max-width: 920px){
+  #overlay-area{left:20px}
+  #swap-stage{width:min(460px,calc(100vw - 40px));height:calc(100vh - 80px)}
+}
+
+.res-inner{flex:1;overflow-y:auto;max-height:none;overflow-x:hidden}
+.res-inner::-webkit-scrollbar{width:3px}
+.res-inner::-webkit-scrollbar-track{background:transparent}
+.res-inner::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+.res-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.res-header .diamond{width:16px;height:16px;border:1.5px solid var(--cyan);transform:rotate(45deg);flex-shrink:0}
+.res-header h2{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
+
+.res-content{padding:16px 20px 24px;word-break:break-word;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.res-deep{padding:14px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.res-deep-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.res-deep-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;font-family:var(--font-mono);letter-spacing:0.5px}
+.res-line{font-size:13px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6;word-break:break-word}
+.res-line .val{color:var(--text);font-family:var(--font-mono);font-weight:500}
+
+.res-metrics{padding:14px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.res-metrics-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+.res-m-line{font-size:13px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6;word-break:break-word}
+.res-m-line .m-val{color:var(--text);font-family:var(--font-mono);font-weight:500}
+
+.res-scenario{padding:14px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.res-sc-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+.res-s-line{font-size:13px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6;word-break:break-word}
+.res-s-line .short{color:#ef4444;font-weight:600}
+.res-s-line .long{color:#22c55e;font-weight:600}
+.res-s-line .hl{color:var(--text);font-family:var(--font-mono);font-weight:500}
+
+.res-algo{grid-column:1 / -1;padding:14px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.res-algo-title{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.res-algo-b{font-size:13px;color:var(--text-secondary);margin-bottom:8px;line-height:1.65;word-break:break-word}
+.res-algo-b .hl{color:var(--text);font-weight:600}
+.res-algo-b .mono{color:var(--text);font-family:var(--font-mono);font-weight:500}
+
+/* Fade children */
+#results-block .res-header,
+#results-block .res-content{opacity:0;transform:translateY(8px);transition:opacity 0.4s ease,transform 0.4s ease}
+#swap-stage.swapped #results-block .res-header{opacity:1;transform:translateY(0);transition-delay:0.3s}
+#swap-stage.swapped #results-block .res-content{opacity:1;transform:translateY(0);transition-delay:0.4s}
+
+#loading-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.8s ease}
+#loading-screen.hidden{opacity:0;pointer-events:none}
+#loading-screen .ls-logo{font-size:22px;font-weight:800;letter-spacing:5px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#loading-screen .ls-sub{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:2px}
+#loading-screen .ls-bar{width:100px;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+#loading-screen .ls-bar-fill{width:0%;height:100%;background:var(--gradient);border-radius:2px;transition:width 0.3s ease}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="ls-logo">EPISODE</div>
+  <div class="ls-sub">INITIALIZING TERMINAL</div>
+  <div class="ls-bar"><div class="ls-bar-fill" id="load-fill"></div></div>
+</div>
+
+<div id="tradingview_widget"></div>
+
+<div id="phase-indicator"></div>
+
+<div id="overlay-area">
+  <div id="swap-stage">
+  <div id="phone-block">
+    <div class="phone-inner">
+      <div style="position:relative">
+        <div class="phone-top">
+          <div class="phone-top-left">
+            <svg class="phone-diamond" viewBox="0 0 20 20" fill="none"><path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="#00f2ea" stroke-width="1.5" fill="rgba(0,242,234,0.08)"/></svg>
+            <div>
+              <div class="phone-title">EPISODE <em>"TERMINAL"</em></div>
+              <span class="phone-online">ONLINE</span>
+            </div>
+          </div>
+          <div class="phone-top-right">
+            <div class="phone-icon">🌙</div>
+            <div class="phone-icon ru">RU</div>
+            <div class="phone-icon">👤</div>
+          </div>
+        </div>
+        <div class="phone-version">v1.1</div>
+      </div>
+
+      <div class="phone-section">
+        <div class="section-label">Asset</div>
+        <div class="asset-row">
+          <span class="dollar">$</span>
+          <span class="ticker-name" id="ticker-display"></span>
+          <span class="perp-tag">PERP</span>
+        </div>
+      </div>
+
+      <div class="phone-section">
+        <div class="section-label">Scan mode</div>
+        <div class="mode-cards">
+          <div class="mode-card">
+            <div class="mc-title">Quick analysis</div>
+            <div class="mc-credit">(0.5 credit)</div>
+            <div class="mc-sub">Chart + setup</div>
+          </div>
+          <div class="mode-card active">
+            <div class="mc-title">Full</div>
+            <div class="mc-credit">(1.0 credit)</div>
+            <div class="mc-sub">Chart + extended analysis</div>
+          </div>
+        </div>
+        <div class="mode-toggle">
+          <div class="mode-toggle-btn active">PERP</div>
+          <div class="mode-toggle-btn">SPOT</div>
+        </div>
+      </div>
+
+      <div class="phone-section">
+        <div class="section-label">Timeframe</div>
+        <div class="tf-options">
+          <div class="tf-btn active">Scalp</div>
+          <div class="tf-btn">Intraday</div>
+          <div class="tf-btn">Swing</div>
+        </div>
+      </div>
+
+      <div class="scan-section">
+        <button class="scan-btn" id="scan-btn">SCAN</button>
+      </div>
+
+      <div class="disclaimer">
+        <span class="warn-icon">⚠️</span>
+        <span class="warn-text">This information is not financial advice. Trading cryptocurrencies involves high risk.</span>
+      </div>
+
+      <div class="bottom-link">📖 <span>About the Episode platform</span></div>
+    </div>
+
+    <div class="loader-overlay" id="loader-overlay">
+      <div class="loader-spinner"></div>
+      <div class="loader-text" id="loader-text">Aggregating liquidity...</div>
+    </div>
+  </div>
+
+  <div id="results-block">
+    <div class="res-inner">
+      <div class="res-header">
+        <div class="diamond"></div>
+        <h2>Market structure analysis</h2>
+      </div>
+      <div class="res-content" id="res-content"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div id="lang-switch"><a class="on" href="./">EN</a> <a href="ru/">RU</a></div>
+<div id="ticker-bar">
+  <div id="ticker-track">
+    <span>⚠️ DEMO: random data, not real signals. A probability analysis tool. Not financial advice (NFA / DYOR)</span>
+    <span>⚠️ DEMO: random data, not real signals. A probability analysis tool. Not financial advice (NFA / DYOR)</span>
+    <span>⚠️ DEMO: random data, not real signals. A probability analysis tool. Not financial advice (NFA / DYOR)</span>
+    <span>⚠️ DEMO: random data, not real signals. A probability analysis tool. Not financial advice (NFA / DYOR)</span>
+  </div>
+</div>
+
+<!-- TradingView Widget -->
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+(function(){
+'use strict';
+
+var search = new URLSearchParams(window.location.search);
+
+var CFG = {
+  assets: ['BTC/USDT','ETH/USDT','ADA/USDT','XRP/USDT'],
+  tvSymbols: ['BINANCE:BTCUSDT','BINANCE:ETHUSDT','BINANCE:ADAUSDT','BINANCE:XRPUSDT'],
+  /* Illustrative base prices for the synthetic demo data (not real quotes) */
+  prices: {'BTC/USDT': 47200, 'ETH/USDT': 2500, 'ADA/USDT': 0.45, 'XRP/USDT': 0.6},
+  idleMin:1800, idleMax:3200,
+  loadingMin:2600, loadingMax:3900,
+  phoneShowMinMs:10000,
+  phoneShowMaxMs:10000,
+  resultShowMs:30000
+};
+
+var modeParam = (new URLSearchParams(window.location.search)).get('mode');
+var isLiveMode = modeParam === 'live';
+
+if(isLiveMode){
+  CFG.idleMin = 4000;
+  CFG.idleMax = 8000;
+  CFG.loadingMin = 3200;
+  CFG.loadingMax = 5200;
+  CFG.phoneShowMinMs = 14000;
+  CFG.phoneShowMaxMs = 16000;
+  CFG.resultShowMs = 300000;
+}
+
+var idx = 0;
+
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function setPhase(p){var el=document.getElementById('phase-indicator');if(el)el.textContent='\u25CF '+p}
+
+/* TradingView Widget */
+var tvWidgetInstance = null;
+
+function initTV(symbol){
+  var container = document.getElementById('tradingview_widget');
+  container.innerHTML = '';
+  container.style.width = '100vw';
+  container.style.height = '100vh';
+
+  try {
+    tvWidgetInstance = new TradingView.widget({
+      autosize: true,
+      symbol: symbol,
+      interval: '15',
+      timezone: 'Etc/UTC',
+      theme: 'dark',
+      style: '1',
+      locale: 'en',
+      toolbar_bg: '#0A0A0C',
+      enable_publishing: false,
+      allow_symbol_change: false,
+      hide_top_toolbar: true,
+      hide_legend: false,
+      hide_side_toolbar: true,
+      save_image: false,
+      container_id: 'tradingview_widget',
+      backgroundColor: '#0A0A0C',
+      gridColor: 'rgba(255,255,255,0.02)',
+      studies: [
+        'MACD@tv-basicstudies'
+      ],
+      withdateranges: false,
+      details: false,
+      hotlist: false,
+      calendar: false,
+      support_host: 'https://www.tradingview.com'
+    });
+    /* Shift the chart 20 bars to the right after loading */
+    if(tvWidgetInstance && tvWidgetInstance.onChartReady) {
+      tvWidgetInstance.onChartReady(function(){
+        try {
+          var chart = tvWidgetInstance.activeChart ? tvWidgetInstance.activeChart() : null;
+          if(chart && chart.setVisibleRange) {
+            var to = Math.floor(Date.now() / 1000);
+            var barSec = 15 * 60;
+            chart.setVisibleRange({ from: to - 120 * barSec, to: to + 20 * barSec });
+          }
+        } catch(e) { /* ignore */ }
+      });
+    }
+    console.log('[EP] TV widget OK:', symbol);
+  } catch(e) {
+    console.error('[EP] TV error:', e);
+  }
+}
+
+/* Typing */
+async function typeText(el, txt, dl){
+  dl = dl || 90;
+  for(var i = 0; i < txt.length; i++){
+    el.textContent = txt.substring(0, i + 1);
+    await sleep(dl + Math.random() * 50);
+  }
+  await sleep(400);
+}
+
+/* Ripple */
+function addRipple(btn){
+  var s = document.createElement('span');
+  s.className = 'ripple';
+  var sz = Math.max(btn.offsetWidth, btn.offsetHeight);
+  s.style.width = s.style.height = sz + 'px';
+  s.style.left = '0'; s.style.top = '0';
+  btn.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 700);
+}
+
+/* Live price from the public Binance market-data API (no key). Falls back to CFG.prices. */
+async function getLivePrice(tk){
+  var sym = tk.replace('/', '');
+  var urls = ['https://data-api.binance.vision/api/v3/ticker/price?symbol=' + sym,
+              'https://api.binance.com/api/v3/ticker/price?symbol=' + sym];
+  for(var i = 0; i < urls.length; i++){
+    try {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function(){ ctrl.abort(); }, 3000);
+      var resp = await fetch(urls[i], {signal: ctrl.signal});
+      clearTimeout(timer);
+      if(!resp.ok) continue;
+      var d = await resp.json();
+      var p = parseFloat(d.price);
+      if(p > 0){ CFG.prices[tk] = p; return p; }
+    } catch(e){ /* try next source */ }
+  }
+  return CFG.prices[tk];
+}
+
+/* Fallback synthetic analysis */
+function genAnalysis(tk){
+  var base = CFG.prices[tk];
+  var isShort = Math.random() > 0.5;
+  var pct = 0.02 + Math.random() * 0.04;
+  var entry, tp1, tp2, tp3, sl;
+
+  if(isShort){
+    entry = base * (1 + Math.random() * 0.006);
+    tp1 = base * (1 - pct);
+    tp2 = base * (1 - pct * 1.5);
+    tp3 = base * (1 - pct * 2.1);
+    sl = base * (1 + pct * 0.55);
+  } else {
+    entry = base * (1 - Math.random() * 0.006);
+    tp1 = base * (1 + pct);
+    tp2 = base * (1 + pct * 1.5);
+    tp3 = base * (1 + pct * 2.1);
+    sl = base * (1 - pct * 0.55);
+  }
+
+  var curPrice = base * (0.995 + Math.random() * 0.01);
+  var algWeight = Math.floor(48 + Math.random() * 25);
+  var volB = (0.8 + Math.random() * 3.5).toFixed(2);
+  var flowSign = Math.random() > 0.5 ? '+' : '';
+  var flowVal = (Math.random() * 15 - 3).toFixed(1);
+  var hurst = (0.3 + Math.random() * 0.4).toFixed(3);
+  var ems = (-0.1 + Math.random() * 0.4).toFixed(4);
+  var emsDir = ems < 0 ? 'Bearish' : 'Bullish';
+  var prs = Math.floor(28 + Math.random() * 20);
+  var pos = Math.floor(30 + Math.random() * 20);
+  var poc = base * (0.99 + Math.random() * 0.02);
+  var rngLow = base * (0.97 + Math.random() * 0.015);
+  var rngHigh = base * (1.01 + Math.random() * 0.015);
+  var sync = Math.random() > 0.5 ? 'NEUTRAL' : 'BULLISH';
+  var fg = Math.floor(40 + Math.random() * 50);
+  var corrEth = Math.floor(40 + Math.random() * 30);
+  var confPri = Math.floor(50 + Math.random() * 20);
+  var confAlt = 100 - confPri;
+  var trend = isShort ? 'Bearish' : 'Bullish';
+  var modes = ['Mean Reversion (Absorption)', 'Trend Following', 'Breakout', 'Range Bound'];
+  var mode = modes[Math.floor(Math.random() * modes.length)];
+  var tkShort = tk.split('/')[0];
+  var altEntry = isShort ? base * 0.97 : base * 1.035;
+  var altSl = isShort ? base * 1.015 : base * 0.985;
+  var entryRange = isShort ? entry * 1.004 : entry * 0.996;
+  var altEntryRange = isShort ? altEntry * 0.997 : altEntry * 1.003;
+  var altTp1 = isShort ? base * 0.985 : base * 1.02;
+  var altTp2 = isShort ? base * 0.99 : base * 1.015;
+  var altTp3 = isShort ? base * 0.995 : base * 1.01;
+
+  return {
+    tk: tk, tkShort: tkShort,
+    isShort: isShort,
+    curPrice: curPrice, algWeight: algWeight,
+    mtf: '5m / 15m / 1h',
+    trend: trend, mode: mode,
+    volB: volB, flowVal: flowSign + flowVal, hurst: hurst,
+    ems: ems, emsDir: emsDir, prs: prs, pos: pos,
+    poc: poc, rngLow: rngLow, rngHigh: rngHigh,
+    sync: sync, fg: fg, corrEth: corrEth,
+    entry: entry, entryRange: entryRange,
+    tp1: tp1, tp2: tp2, tp3: tp3, sl: sl,
+    confPri: confPri, confAlt: confAlt,
+    altEntry: altEntry, altEntryRange: altEntryRange,
+    altSl: altSl, altTp1: altTp1, altTp2: altTp2, altTp3: altTp3
+  };
+}
+
+function fmt(n){ return n.toFixed(n < 10 ? 4 : 2); }
+
+function fmt2(n){ return parseFloat(n).toLocaleString('en-US', {maximumFractionDigits:6}); }
+
+function buildResults(a){
+  var dir = a.isShort ? 'SHORT' : 'LONG';
+  var altDir = a.isShort ? 'LONG' : 'SHORT';
+  var dCls = a.isShort ? 'short' : 'long';
+  var aCls = a.isShort ? 'long' : 'short';
+
+  var logicText = a.isShort
+    ? 'SHORT entry is justified by structure and local extremes. The target zone is confirmed by Hurst ' + a.hurst + ' and POC ' + fmt(a.poc) + '. Momentum points to a ' + a.trend + ' vector.'
+    : 'LONG entry is justified by structure and local extremes. The target zone is confirmed by Hurst ' + a.hurst + ' and POC ' + fmt(a.poc) + '. Momentum points to a ' + a.trend + ' vector.';
+
+  document.getElementById('res-content').innerHTML =
+    '<div class="res-deep">' +
+      '<div class="res-deep-label">Deep analytics \u00B7 ' + a.tkShort + '</div>' +
+      '<div class="res-deep-title">' + a.tkShort + '</div>' +
+      '<div class="res-line">Current price: <span class="val">' + fmt(a.curPrice) + '</span> | Algorithmic weight: <span class="val">' + a.algWeight + '%</span></div>' +
+      '<div class="res-line">MTF analysis: <span class="val">' + a.mtf + '</span></div>' +
+      '<div class="res-line">Trend: <span class="val">' + a.trend + '</span> | Mode: <span class="val">' + a.mode + '</span></div>' +
+    '</div>' +
+
+    '<div class="res-metrics">' +
+      '<div class="res-metrics-label">Market metrics</div>' +
+      '<div class="res-m-line">Vol: <span class="m-val">' + a.volB + 'B</span> | Flow: <span class="m-val">' + a.flowVal + '%</span> | Hurst: <span class="m-val">' + a.hurst + '</span></div>' +
+      '<div class="res-m-line">\u2696 EMS: <span class="m-val">' + a.ems + ' (' + a.emsDir + ')</span> | Prs: <span class="m-val">' + a.prs + '%</span> | Pos: <span class="m-val">' + a.pos + '%</span></div>' +
+      '<div class="res-m-line">\uD83C\uDFAF POC: <span class="m-val">' + fmt(a.poc) + '</span> | Rng: <span class="m-val">' + fmt(a.rngLow) + ' \u2013 ' + fmt(a.rngHigh) + '</span></div>' +
+      '<div class="res-m-line">\u2699 Sync: <span class="m-val">' + a.sync + '</span> | F&G: <span class="m-val">' + a.fg + '</span></div>' +
+      '<div class="res-m-line">\uD83D\uDD17 Corr: <span class="m-val">BTC 100%</span> \u00B7 <span class="m-val">ETH ' + a.corrEth + '%</span></div>' +
+    '</div>' +
+
+    '<div class="res-scenario">' +
+      '<div class="res-sc-label">Priority scenario</div>' +
+      '<div class="res-s-line">Side: <span class="' + dCls + '">' + dir + '</span> \u00B7 Probability: <span class="hl">' + a.confPri + '%</span></div>' +
+      '<div class="res-s-line">Entry: <span class="hl">' + fmt(a.entry) + ' \u2013 ' + fmt(a.entryRange) + '</span></div>' +
+      '<div class="res-s-line">Target zones: <span class="hl">' + fmt(a.tp1) + ' / ' + fmt(a.tp2) + ' / ' + fmt(a.tp3) + '</span></div>' +
+      '<div class="res-s-line">Stop: <span class="hl">' + fmt(a.sl) + '</span> \u00B7 Risk/Reward 1:' + (Math.abs(a.tp1 - a.entry) / Math.abs(a.sl - a.entry)).toFixed(2) + '</div>' +
+    '</div>' +
+
+    '<div class="res-scenario">' +
+      '<div class="res-sc-label">Alternative scenario</div>' +
+      '<div class="res-s-line">Side: <span class="' + aCls + '">' + altDir + '</span> \u00B7 Probability: <span class="hl">' + a.confAlt + '%</span></div>' +
+      '<div class="res-s-line">Entry: <span class="hl">' + fmt(a.altEntry) + ' \u2013 ' + fmt(a.altEntryRange) + '</span></div>' +
+      '<div class="res-s-line">Target zones: <span class="hl">' + fmt(a.altTp1) + ' / ' + fmt(a.altTp2) + ' / ' + fmt(a.altTp3) + '</span></div>' +
+      '<div class="res-s-line">Stop: <span class="hl">' + fmt(a.altSl) + '</span></div>' +
+    '</div>' +
+
+    '<div class="res-algo">' +
+      '<div class="res-algo-title">\uD83E\uDDE0 Algorithmic summary</div>' +
+      '<div class="res-algo-b">\u2022 <span class="hl">Logic:</span> ' + logicText + '</div>' +
+      '<div class="res-algo-b">\u2022 <span class="hl">Environment:</span> BTC dominance (100%) defines how dependent the asset is on the main coin. The F&G index (<span class="mono">' + a.fg + '</span>) shows the current market sentiment.</div>' +
+      '<div class="res-algo-b">\u2022 <span class="hl">Calendar:</span> No significant macro drivers recorded for today.</div>' +
+    '</div>';
+}
+
+/* State Machine */
+async function runCycle(){
+  var phone = document.getElementById('phone-block');
+  var res = document.getElementById('results-block');
+  var stage = document.getElementById('swap-stage');
+  var tDisp = document.getElementById('ticker-display');
+  var loader = document.getElementById('loader-overlay');
+  var loaderTxt = document.getElementById('loader-text');
+  var scanBtn = document.getElementById('scan-btn');
+
+  while(true){
+    try {
+      setPhase('IDLE');
+      var tk = CFG.assets[idx % CFG.assets.length];
+      var tvSym = CFG.tvSymbols[idx % CFG.tvSymbols.length];
+      console.log('[EP] IDLE \u2192', tk, tvSym);
+
+      phone.classList.remove('visible');
+      phone.classList.remove('closing');
+      stage.classList.remove('swapped');
+      phone.classList.remove('dimmed');
+      loader.classList.remove('active');
+      tDisp.textContent = '';
+      scanBtn.style.transform = '';
+
+      await sleep(CFG.idleMin + Math.random() * (CFG.idleMax - CFG.idleMin));
+
+      setPhase('PHONE_IN');
+      await sleep(100);
+      phone.classList.add('visible');
+      await sleep(900);
+
+      var phoneStartTs = Date.now();
+
+      setPhase('ASSET_SELECT');
+      var tickerText = tk.split('/')[0] + 'USDT';
+      await typeText(tDisp, tickerText, 100);
+      initTV(tvSym);
+      await sleep(500);
+
+      setPhase('SCAN');
+      addRipple(scanBtn);
+      scanBtn.style.transform = 'scale(0.96)';
+      await sleep(200);
+      scanBtn.style.transform = 'scale(1)';
+      await sleep(500);
+
+      var pricePromise = getLivePrice(tk);
+      setPhase('LOADING');
+      phone.classList.add('dimmed');
+      loader.classList.add('active');
+      var msgs = ['Connecting to exchange...','Aggregating liquidity...','Scanning order book...','Computing probability matrix...','AI structure analysis...','Building signal...'];
+      var loadingTotal = CFG.loadingMin + Math.random() * (CFG.loadingMax - CFG.loadingMin);
+      var msgDelay = Math.max(380, Math.floor(loadingTotal / msgs.length));
+
+      for(var i = 0; i < msgs.length; i++){
+        loaderTxt.textContent = msgs[i];
+        await sleep(msgDelay);
+      }
+
+      var phoneTarget = CFG.phoneShowMinMs + Math.random() * (CFG.phoneShowMaxMs - CFG.phoneShowMinMs);
+      var phoneRemain = phoneTarget - (Date.now() - phoneStartTs);
+      if(phoneRemain > 0) await sleep(phoneRemain);
+
+      setPhase('RESULTS');
+      phone.classList.add('closing');
+      stage.classList.add('swapped');
+
+      await pricePromise;
+      buildResults(genAnalysis(tk));
+      await sleep(900);
+      loader.classList.remove('active');
+      phone.classList.remove('dimmed');
+
+      setPhase('HOLD');
+      await sleep(CFG.resultShowMs);
+
+      setPhase('RESET');
+      stage.classList.remove('swapped');
+      phone.classList.remove('closing');
+      await sleep(1000);
+
+      idx++;
+      console.log('[EP] Cycle done, next:', CFG.assets[idx % CFG.assets.length]);
+
+    } catch(e){
+      console.error('[EP] Error:', e);
+      await sleep(3000);
+    }
+  }
+}
+
+/* Boot */
+window.addEventListener('DOMContentLoaded', function(){
+  var fill = document.getElementById('load-fill');
+  fill.style.width = '30%';
+
+  setTimeout(function(){ fill.style.width = '70%'; }, 500);
+
+  setTimeout(function(){
+    fill.style.width = '100%';
+    setTimeout(function(){
+      document.getElementById('loading-screen').classList.add('hidden');
+      runCycle();
+    }, 700);
+  }, 1500);
+});
+
+})();
+</script>
+</body>
+</html>
+
