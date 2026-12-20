@@ -7,6 +7,8 @@
 
 **Crypto Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
 
+**Ready setups for communities.** Crypto Terminal gives ready trade setups. It can be integrated into any community as a daily bot or as a bot that posts on a schedule. Integration is by agreement.
+
 **Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code (JavaScript, HTML, CSS). Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
 
 **[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Crypto-terminal-demo/)**
@@ -71,7 +73,7 @@ Reading charts, order books and indicators by hand takes hours. Crypto Terminal 
 
 ## Live demo
 
-The [demo page](https://episode-lab.github.io/Crypto-terminal-demo/) shows how the terminal looks. It was made for a YouTube stream. It has limited features and **random data** built around the current BTC price. EN and RU switch is in the top right corner.
+The [demo page](https://episode-lab.github.io/Crypto-terminal-demo/) shows how the terminal works and what its output looks like: the form, the chart, the analysis and the summary. The **backend is not connected**. The demo has no strategy logic, no unique strategy development and no assessment of the probability of asset moves. All data is **random** and built around the current BTC price. The page was made for a YouTube stream. The EN and RU switch is in the top right corner.
 
 ## Built with
 
