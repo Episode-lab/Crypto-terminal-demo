@@ -1,21 +1,21 @@
-# Episode Terminal
+# Crypto Terminal Demo
 
-[![Live demo](https://img.shields.io/badge/live-demo-E8761F)](https://episode-lab.github.io/Episode-terminal-demo/)
+[![Live demo](https://img.shields.io/badge/live-demo-E8761F)](https://episode-lab.github.io/Crypto-terminal-demo/)
 ![Platform: Telegram Mini App](https://img.shields.io/badge/Platform-Telegram_Mini_App-26A5E4)
 ![Markets: futures | spot](https://img.shields.io/badge/Markets-futures_%7C_spot-lightgrey)
 ![Languages: EN | RU](https://img.shields.io/badge/languages-EN_%7C_RU-blue)
 
-**Episode Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
+**Crypto Terminal is a SaaS tool for crypto traders.** You enter a ticker, choose a time horizon and press **SCAN**. The terminal calculates a ready trade setup with entry zone, targets, stop and a second scenario, and shows it on a chart. It runs inside Telegram. You install nothing.
 
 **Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code (JavaScript, HTML, CSS). Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
 
-**[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Episode-terminal-demo/)**
+**[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
 [Русская версия](README.ru.md) · Part of [Episode Lab](https://episode-lab.github.io)
 
-> **Disclaimer.** Episode Terminal is an analysis tool. Its output is not financial advice and not a promise of profit. Trading crypto carries high risk, including loss of capital. The live demo on this page uses **random data**, not real signals. You use the product at your own risk.
+> **Disclaimer.** Crypto Terminal is an analysis tool. Its output is not financial advice and not a promise of profit. Trading crypto carries high risk, including loss of capital. The live demo on this page uses **random data**, not real signals. You use the product at your own risk.
 
-[![Episode Terminal: result card and chart. Click to open the terminal.](docs/img/terminal-results.png)](https://episode-lab.github.io/Episode-terminal-demo/)
+[![Crypto Terminal: result card and chart. Click to open the terminal.](docs/img/terminal-results.png)](https://episode-lab.github.io/Crypto-terminal-demo/)
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ The live demo page uses random data. These screenshots show the real terminal in
 
 ## What kind of product it is
 
-Episode Terminal is a **self-sufficient SaaS product**. It lives fully inside Telegram as a Telegram App (Mini App). It sells itself:
+Crypto Terminal is a **self-sufficient SaaS product**. It lives fully inside Telegram as a Telegram App (Mini App). It sells itself:
 
 - It accepts payments automatically, in **cryptocurrency** and in **Telegram Stars**.
 - It keeps its own user accounts: balance, top-ups and scan history.
@@ -35,7 +35,7 @@ Episode Terminal is a **self-sufficient SaaS product**. It lives fully inside Te
 
 ## Goal
 
-Reading charts, order books and indicators by hand takes hours. Episode Terminal puts this routine into one scan. The goal is to save a trader's time and to give a clear, structured trade plan with the risk shown, so the trader can make the decision.
+Reading charts, order books and indicators by hand takes hours. Crypto Terminal puts this routine into one scan. The goal is to save a trader's time and to give a clear, structured trade plan with the risk shown, so the trader can make the decision.
 
 ## How to use it
 
@@ -71,7 +71,7 @@ Reading charts, order books and indicators by hand takes hours. Episode Terminal
 
 ## Live demo
 
-The [demo page](https://episode-lab.github.io/Episode-terminal-demo/) shows how the terminal looks. It was made for a YouTube stream. It has limited features and **random data** built around the current BTC price. EN and RU switch is in the top right corner.
+The [demo page](https://episode-lab.github.io/Crypto-terminal-demo/) shows how the terminal looks. It was made for a YouTube stream. It has limited features and **random data** built around the current BTC price. EN and RU switch is in the top right corner.
 
 ## Built with
 
