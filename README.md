@@ -13,7 +13,9 @@
 
 **[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
-[Русская версия](README.ru.md) · Part of [Episode Lab](https://episode-lab.github.io)
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
+
+Part of [Episode Lab](https://episode-lab.github.io)
 
 > **Disclaimer.** Crypto Terminal is an analysis tool. Its output is not financial advice and not a promise of profit. Trading crypto carries high risk, including loss of capital. The live demo on this page uses **random data**, not real signals. You use the product at your own risk.
 

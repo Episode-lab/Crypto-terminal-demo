@@ -13,7 +13,9 @@
 
 **[▶ Открыть терминал: перейти к графику](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
-[English version](README.md) · Часть [Episode Lab](https://episode-lab.github.io)
+[English](README.md) · **Русский** · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
+
+Часть [Episode Lab](https://episode-lab.github.io)
 
 > **Отказ от ответственности.** Крипто-терминал — инструмент анализа. Его результат не является финансовой рекомендацией и не обещает прибыль. Торговля криптовалютами связана с высоким риском, включая потерю капитала. Демо на этой странице использует **случайные данные**, не реальные сигналы. Вы используете продукт на свой риск.
 
