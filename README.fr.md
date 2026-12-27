@@ -9,7 +9,7 @@
 
 **Des setups prêts à l'emploi pour les communautés.** Crypto Terminal fournit des setups de trade prêts à l'emploi. Il peut être intégré dans n'importe quelle communauté sous forme de bot quotidien ou de bot qui publie selon un calendrier. L'intégration se fait sur accord.
 
-**Plateforme :** Telegram Mini App + backend serveur (Python, FastAPI, PostgreSQL, Docker) + code client (JavaScript, HTML, CSS). Les détails se trouvent dans [Technologies utilisées](#technologies-utilisées). La version complète n'est disponible que sur accord. Contact : **epiai.lab@gmail.com**.
+**Plateforme :** Telegram Mini App + backend serveur (Python, FastAPI, PostgreSQL, Docker) + code client (JavaScript, HTML, CSS). Les détails se trouvent dans [Technologies utilisées](#technologies-utilisées). La version complète n'est disponible que sur accord. Contact : **epiai.lab [at] gmail.com**.
 
 **[▶ Ouvrir le terminal : aller au graphique](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
@@ -101,10 +101,10 @@ Nous recherchons :
 
 ## Contact
 
-Cette page est un bref aperçu. Les détails complets **ne sont pas publiés ici** : le bot Telegram, le serveur, le code source, l'accès et les prix. Pour en discuter, écrivez à **epiai.lab@gmail.com**.
+Cette page est un bref aperçu. Les détails complets **ne sont pas publiés ici** : le bot Telegram, le serveur, le code source, l'accès et les prix. Pour en discuter, écrivez à **epiai.lab [at] gmail.com**.
 
 ## Licence
 
 Tous droits réservés. La page de démo est publiée pour consultation.
 
-> **À propos de la traduction.** Cette page a été traduite par un modèle d'IA et peut contenir des erreurs. Si vous remarquez une erreur, écrivez à epiai.lab@gmail.com ou [ouvrez un ticket sur GitHub](https://github.com/Episode-lab/Crypto-terminal-demo/issues) en indiquant l'endroit concerné.
+> **À propos de la traduction.** Cette page a été traduite par un modèle d'IA et peut contenir des erreurs. Si vous remarquez une erreur, écrivez à epiai.lab [at] gmail.com ou [ouvrez un ticket sur GitHub](https://github.com/Episode-lab/Crypto-terminal-demo/issues) en indiquant l'endroit concerné.

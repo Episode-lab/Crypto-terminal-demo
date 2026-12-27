@@ -9,7 +9,7 @@
 
 **Topluluklar için hazır kurulumlar.** Crypto Terminal hazır işlem kurulumları sunar. Herhangi bir topluluğa günlük bot olarak veya zamanlamaya göre paylaşım yapan bot olarak entegre edilebilir. Entegrasyon anlaşmayla yapılır.
 
-**Platform:** Telegram Mini App + sunucu arka ucu (Python, FastAPI, PostgreSQL, Docker) + istemci kodu (JavaScript, HTML, CSS). Ayrıntılar [Kullanılan teknolojiler](#kullanılan-teknolojiler) bölümündedir. Tam sürüm yalnızca anlaşmayla sunulur. İletişim: **epiai.lab@gmail.com**.
+**Platform:** Telegram Mini App + sunucu arka ucu (Python, FastAPI, PostgreSQL, Docker) + istemci kodu (JavaScript, HTML, CSS). Ayrıntılar [Kullanılan teknolojiler](#kullanılan-teknolojiler) bölümündedir. Tam sürüm yalnızca anlaşmayla sunulur. İletişim: **epiai.lab [at] gmail.com**.
 
 **[▶ Terminali aç: grafiğe git](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
@@ -101,10 +101,10 @@ Aradığımız kişiler:
 
 ## İletişim
 
-Bu sayfa kısa bir genel bakıştır. Tam ayrıntılar burada **yayımlanmamıştır**: Telegram botu, sunucu, kaynak kodu, erişim ve fiyatlar. Görüşmek için **epiai.lab@gmail.com** adresine yazın.
+Bu sayfa kısa bir genel bakıştır. Tam ayrıntılar burada **yayımlanmamıştır**: Telegram botu, sunucu, kaynak kodu, erişim ve fiyatlar. Görüşmek için **epiai.lab [at] gmail.com** adresine yazın.
 
 ## Lisans
 
 Tüm hakları saklıdır. Demo sayfası görüntüleme amacıyla yayımlanmıştır.
 
-> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Crypto-terminal-demo/issues) ve hatanın yerini belirtin.
+> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab [at] gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Crypto-terminal-demo/issues) ve hatanın yerini belirtin.

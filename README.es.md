@@ -9,7 +9,7 @@
 
 **Setups listos para comunidades.** Crypto Terminal ofrece setups de trading listos. Se puede integrar en cualquier comunidad como un bot diario o como un bot que publica según un horario. La integración se hace por acuerdo.
 
-**Plataforma:** Telegram Mini App + backend de servidor (Python, FastAPI, PostgreSQL, Docker) + código de cliente (JavaScript, HTML, CSS). Los detalles están en [Tecnologías utilizadas](#tecnologías-utilizadas). La versión completa solo está disponible por acuerdo. Contacto: **epiai.lab@gmail.com**.
+**Plataforma:** Telegram Mini App + backend de servidor (Python, FastAPI, PostgreSQL, Docker) + código de cliente (JavaScript, HTML, CSS). Los detalles están en [Tecnologías utilizadas](#tecnologías-utilizadas). La versión completa solo está disponible por acuerdo. Contacto: **epiai.lab [at] gmail.com**.
 
 **[▶ Abrir el terminal: ir al gráfico](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
@@ -101,10 +101,10 @@ Buscamos:
 
 ## Contacto
 
-Esta página es un resumen breve. Los detalles completos **no se publican aquí**: el bot de Telegram, el servidor, el código fuente, el acceso y los precios. Para conversar, escriba a **epiai.lab@gmail.com**.
+Esta página es un resumen breve. Los detalles completos **no se publican aquí**: el bot de Telegram, el servidor, el código fuente, el acceso y los precios. Para conversar, escriba a **epiai.lab [at] gmail.com**.
 
 ## Licencia
 
 Todos los derechos reservados. La página de demostración se publica para su consulta.
 
-> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab@gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Crypto-terminal-demo/issues) e indique dónde está.
+> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab [at] gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Crypto-terminal-demo/issues) e indique dónde está.

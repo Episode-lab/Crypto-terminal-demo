@@ -9,7 +9,7 @@
 
 **Ready setups for communities.** Crypto Terminal gives ready trade setups. It can be integrated into any community as a daily bot or as a bot that posts on a schedule. Integration is by agreement.
 
-**Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code (JavaScript, HTML, CSS). Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab@gmail.com**.
+**Platform:** Telegram Mini App + server backend (Python, FastAPI, PostgreSQL, Docker) + client code (JavaScript, HTML, CSS). Details are in [Built with](#built-with). The full version is available only by agreement. Contact: **epiai.lab [at] gmail.com**.
 
 **[▶ Open the terminal: go to the chart](https://episode-lab.github.io/Crypto-terminal-demo/)**
 
@@ -101,7 +101,7 @@ We look for:
 
 ## Contact
 
-This page is a short overview. Full details are **not published here**: the Telegram bot, the server, the source code, access and prices. To discuss, write to **epiai.lab@gmail.com**.
+This page is a short overview. Full details are **not published here**: the Telegram bot, the server, the source code, access and prices. To discuss, write to **epiai.lab [at] gmail.com**.
 
 ## License
 
